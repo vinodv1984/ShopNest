@@ -1,0 +1,307 @@
+/* 1. Basic styles: mobile first */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Inter", Arial, sans-serif; color: #000; }
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+
+/* 2. Header */
+.site-header { background: #f9f9f9e5; border-bottom: 1px solid #cfc4c54d; backdrop-filter: blur(12px); }
+.header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; }
+.header-logo { font-family: "Montserrat", sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -1.3px; }
+.header-actions { display: flex; align-items: center; gap: 8px; }
+.icon-button { display: flex; align-items: center; justify-content: center; min-width: 32px; height: 40px; max-width:62px; }
+.icon-button svg { width: 19px; height: 19px; fill: none; stroke: #000; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.menu-toggle { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.menu-button { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 36px; height: 40px; cursor: pointer; margin-left: auto; }
+.menu-button span { display: block; height: 2px; width: 24px; background: #000; }
+.main-nav { display: none; flex-direction: column; width: 100%; gap: 8px; order: 4; }
+.main-nav a { font-size: 18px; font-weight: 600; letter-spacing: .6px; color: #5c5f60; padding: 10px 12px; border-radius: 20px; }
+.main-nav .active { color: #000; font-weight: 700; border-bottom: 2px solid #000; border-radius: 0; }
+.menu-toggle:checked ~ .main-nav { display: flex; }
+.menu-toggle:focus-visible + .menu-button { outline: 2px solid #000; outline-offset: 4px; }
+
+/* 3. Hero */
+.about-hero { padding: 32px 20px; }
+.hero-inner { display: grid; grid-template-columns: 1fr; gap: 24px; }
+.hero-left { display: flex; flex-direction: column; justify-content: center; gap: 22px; min-width: 0; }
+.hero-left h1 { margin: 0; font-family: "Montserrat", sans-serif; font-size: clamp(27px, 7.5vw, 48px); font-weight: 700; line-height: 1.1; letter-spacing: -1.4px; overflow-wrap: anywhere; }
+.hero-left p { margin: 0; max-width: 398.94px; font-size: 16px; line-height: 1.6; color: #5c5f60; }
+.hero-image { border-radius: 12px; overflow: hidden; }
+.hero-image img { width: 100%; height: 280px; object-fit: cover; }
+
+/* STATISTICS  */
+.stats-container{display: flex; flex-direction: column;padding-left:30%;justify-content: center; align-items: center; gap:24px;width:100%;max-width:1152px;margin:0 auto;min-height: 55px;}
+.stat-card{display: flex;flex-direction: column;width: 100%;max-width: 270px;gap:4px;}
+.stat-value{font-weight:700;font-size:32px;line-height: 38.4px;letter-spacing: -1.6;color: #000000;min-height:39px;}
+.stat-label{font-weight:600;font-size: 12px;line-height: 12px;letter-spacing: 1.2px;text-transform: uppercase;color:#5c5f60;min-height:12px;}
+
+/* ARCHITCECTS */
+.architects-section-container{ display:flex;flex-direction:column;gap:24px;width:100%;max-width:1152px;margin:0 auto;}
+.architects-heading { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 24px; line-height: 31.2px; color: #000000; margin-bottom: 16px; } 
+.member-image img{ width: 100%;}
+
+/* 4. Footer */
+.site-footer { background: #fff; border-top: 1px solid #cfc4c533; padding: 48px 20px; }
+.footer-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
+.footer-brand { display: flex; flex-direction: column; gap: 24px; }
+.footer-logo { font-family: "Montserrat", sans-serif; font-size: 32px; font-weight: 700; line-height: 38.4px; letter-spacing: -.32px; }
+.footer-brand p { margin: 0; max-width: 320px; font-size: 14px; line-height: 24px; color: #5c5f60; }
+.footer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.footer-column { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.footer-column h2 { margin: 0 0 8px; font-size: 12px; font-weight: 600; line-height: 12px; letter-spacing: 1.2px; text-transform: uppercase; }
+.footer-column a { font-size: 16px; line-height: 24px; color: #5c5f60; }
+.footer-bottom { border-top: 1px solid #cfc4c51a; padding-top: 8px; }
+.footer-bottom p { margin: 0; color: #5c5f60; font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: .6px; }
+
+/* 5. Tablet */
+@media (min-width: 768px) {
+  .header-inner { padding: 14px 32px; }
+  .about-hero { padding: 40px 32px; }
+  .hero-inner { grid-template-columns: 1fr 1fr; align-items: center; }
+  .hero-left h1 { font-size: 38px; letter-spacing: -1.9px; }
+  .hero-left p { font-size: 17px; }
+  .hero-image img { height: 340px; }
+  .stats-container{display:grid;grid-template-columns: repeat(2,1fr);padding-left: 40px;}
+  .site-footer { padding-left: 32px; padding-right: 32px; }
+  .footer-grid { grid-template-columns: 1fr 2fr; gap: 24px; }
+  .footer-links { grid-template-columns: repeat(3, 1fr); }
+  .footer-bottom { grid-column: 1 / -1; }
+}
+
+/* 6. Desktop: measurements from Figma */
+@media (min-width: 1200px) {
+  .header-inner { max-width: 2500px; height: 80px; margin: auto; padding: 0 64px; flex-wrap: nowrap;justify-content:space-between; gap: 16px; }
+  .header-logo { font-size: 48px; line-height: 52.8px; letter-spacing: -2.4px; white-space: nowrap; }
+  .menu-button { display: none; }
+  .main-nav { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 24px; width: auto; order: 0; }
+  .main-nav a { padding: 8px 12px; line-height: 12px; white-space: nowrap; }
+  .main-nav .active { padding-bottom: 4px; }
+  .header-actions { gap: 8px; }
+  .about-hero { min-width: 1280px; margin: auto; padding: 0 64px; }
+  .hero-inner { grid-template-columns: 470.61fr 657.39fr; gap: 24px; }
+  .hero-left { min-height: 297.58px; gap: 22px; }
+  .hero-left h1 { font-size: 48px; line-height: 52.8px; letter-spacing: -2.4px; }
+  .hero-left p { font-size: 18px; line-height: 28.8px; }
+  .hero-image img { height: 100%; }
+  .site-footer { padding: 48px 64px; }
+  /*  STATISTIC SECTION*/
+  .stats-container{display: grid; grid-template-columns: repeat(4,1fr); gap:4px;max-width:none;padding:68px;aspect-ratio:auto;}
+   /* NARRATIVE SECTION */
+   .architects-section-container{ display:flex;flex-direction: row; gap:24px;width:100%;max-width:none;}
+   .architects-section h2 ,
+   .member{ padding: 0 40px;width:100%;}
+   .architects-section .container{
+    display: flex;
+    flex-direction: column;
+    padding:0 1.5%;
+   }
+   .member-image{width:100%;}
+   .member img{ width: 100%;height:491.66px;object-fit: fill; object-position: center;}
+  .footer-grid { min-width: 1152px; margin: auto; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 24px; }
+  .footer-brand { grid-column: 1 / 5; min-height: 128px; justify-content: space-between; gap: 0; }
+  .footer-links { grid-column: 5 / 13; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .footer-bottom { grid-column: 1 / 13; margin-top: 24px; padding-top: 8px; }
+  .footer-bottom p { line-height: 12px; }
+
+
+}
+
+
+/* ==============================
+   NARRATIVE SECTION - MOBILE
+============================== */
+
+.about-narrative {
+    width: 100%;
+    padding: 40px 20px;
+}
+
+/* Main Container */
+
+.narrative-container {
+    width: 100%;
+}
+
+/* Section Heading */
+
+.narrative-title {
+    font-family: "Montserrat", sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #000000;
+
+    margin: 0 0 24px;
+}
+
+/* Cards Grid */
+
+.narrative-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+/* ==============================
+   MISSION CARD
+============================== */
+
+.mission-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    gap: 32px;
+    padding: 32px;
+
+    background-color: #F3F3F4;
+    border-radius: 12px;
+}
+
+/* Mission Icon */
+
+.mission-icon {
+    font-size: 30px;
+    line-height: 1;
+    color: #000000;
+}
+
+/* Mission Content */
+
+.mission-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Common Card Heading */
+
+.mission-content h3,
+.vision-content h3 {
+    font-family: "Montserrat", sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 31.2px;
+    color: #000000;
+
+    margin: 0;
+}
+
+/* Mission Description */
+
+.mission-content p {
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    color: #5C5F60;
+
+    margin: 0;
+}
+
+/* ==============================
+   VISION CARD
+============================== */
+
+.vision-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    min-height: 300px;
+    padding: 32px;
+
+    border-radius: 12px;
+
+    background-color: #E8E8E8;
+    background-image: url("images/vision.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Vision Content */
+
+.vision-content {
+    width: 100%;
+}
+
+/* Vision Description */
+
+.vision-content p {
+    max-width: 448px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    color: #5C5F60;
+
+    margin: 8px 0 0;
+}
+
+
+@media (min-width: 768px) {
+
+    .about-narrative {
+        padding: 48px 32px;
+    }
+
+    .narrative-title {
+        font-size: 28px;
+    }
+
+    .narrative-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .mission-card,
+    .vision-card {
+        min-height: 300px;
+    }
+
+}
+
+
+
+@media (min-width: 1200px) {
+
+    .about-narrative {
+        width: 100%;
+        max-width: none;
+        margin: 0 auto;
+
+        padding: 0 64px;
+    }
+
+    .narrative-container {
+        max-width: none;
+        margin: 0 auto;
+    }
+
+    .narrative-title {
+        margin-bottom: 24px;
+    }
+
+    .narrative-grid {
+        grid-template-columns: 466fr 662fr;
+        gap: 24px;
+    }
+
+    /* Mission */
+
+    .mission-card {
+        min-height: 300px;
+        padding: 32px;
+    }
+
+    /* Vision */
+
+    .vision-card {
+        min-height: 300px;
+        padding: 32px;
+        background-image: url("images/vision.jpg");
+
+
+    }
+
+}
