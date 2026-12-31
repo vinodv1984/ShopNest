@@ -238,6 +238,17 @@ body {
   object-position: center 20%;
   display: block;
 }
+ 
+.category-tile--women {
+    background-image: url("../images/Women.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+}
 
 .category-tile::after {
   content: "";
@@ -437,10 +448,10 @@ body {
   .hero img{
     display: block;
     width:100%;
-    height:100vh;
+    height:100%;
     overflow: visible;
-    object-fit: cover;
-    object-position: center 5% ;
+    object-fit: fill;
+    object-position: center bottom ;
     max-width: 3000px;
     mix-blend-mode: multiply;
   }
@@ -558,13 +569,22 @@ body {
     min-height: 0; 
    
   } 
-  .category-tile--women img{
+  /*.category-tile--women img{
     height:100%;
     width:100%;
     object-fit: contain;
     object-position: center center;
-  }
-  
+  }*/
+  .category-tile--women {
+    background-image: url("../images/women-1.jpg");
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+   }
 
   .category-label {
     margin-top: 0;
